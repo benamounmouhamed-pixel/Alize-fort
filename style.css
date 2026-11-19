@@ -606,284 +606,362 @@ nav a:hover::after {
     color: #555;
     font-size: 14px;
 }
+
+/* ===== 3ÈME JOURNÉE ===== */
+
 .j3-card {
-    background-color: #181818;
-    color: #ffffff;
-    border: 1px solid #333333;
-    border-top: 4px solid #ffd000;
-    border-radius: 12px;
-    padding: 20px;
-    max-width: 420px;
-    font-family: system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    border-top: 5px solid #f5c400;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.j3-card:hover {
+    transform: translateY(-5px);
 }
 
 .j3-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .j3-journee {
-    font-size: 0.85rem;
-    color: #cccccc;
+    color: #555;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .j3-badge {
-    background-color: #2b2b2b;
-    color: #ffd000;
-    border: 1px solid #ffd000;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
+    background: #fff0d6;
+    color: #b76b00;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .j3-titre {
-    margin: 0 0 10px 0;
-    font-size: 1.15rem;
-    color: #ffffff;
+    color: #151515;
+    font-size: 21px;
+    margin: 18px 0 12px;
 }
 
 .j3-resume {
-    margin: 0 0 14px 0;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #d4d4d4;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .j3-score {
-    background-color: #101010;
-    border-radius: 8px;
-    padding: 12px;
+    background: #151515;
+    color: white;
+    padding: 20px 12px;
+    margin: 20px 0;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-align: center;
     gap: 8px;
-    margin-bottom: 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
+}
+
+.j3-score span {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .j3-score strong {
-    font-size: 1.35rem;
-    color: #ffd000;
+    color: #f5c400;
+    font-size: 28px;
 }
 
 .j3-buteurs {
-    background-color: #222222;
+    background: #f7f7f7;
+    padding: 15px;
+    border-left: 4px solid #f5c400;
     border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 14px;
-    font-size: 0.88rem;
 }
 
 .j3-buteurs h4 {
-    margin: 0 0 8px 0;
-    font-size: 0.82rem;
-    color: #ffd000;
-    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #151515;
 }
 
 .j3-buteurs p {
-    margin: 4px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    color: #dddddd;
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0;
 }
 
 .j3-devise {
-    margin: 0;
-    padding-top: 10px;
-    border-top: 1px solid #2e2e2e;
+    background: #151515;
+    color: #f5c400;
     text-align: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #ffd000;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 20px;
 }
 
+/* ===== 4ÈME JOURNÉE ===== */
+
 .j4-card {
-    background-color: #141414;
-    color: #ffffff;
-    border: 1px solid #ffd000;
-    border-left: 5px solid #ffd000;
-    border-radius: 12px;
-    padding: 20px;
-    max-width: 420px;
-    font-family: system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    border-top: 5px solid #198754;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.j4-card:hover {
+    transform: translateY(-5px);
 }
 
 .j4-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .j4-journee {
-    font-size: 0.85rem;
-    color: #cccccc;
+    color: #555;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .j4-badge {
-    background-color: #ffd000;
-    color: #111111;
-    font-size: 0.75rem;
-    font-weight: 800;
-    padding: 4px 10px;
-    border-radius: 999px;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .j4-titre {
-    margin: 0 0 10px 0;
-    font-size: 1.15rem;
-    color: #ffd000;
+    color: #151515;
+    font-size: 21px;
+    margin: 18px 0 12px;
 }
 
 .j4-resume {
-    margin: 0 0 14px 0;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #d4d4d4;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .j4-score {
-    background-color: #1f1f1f;
-    border: 1px solid rgba(255, 208, 0, 0.35);
-    border-radius: 8px;
-    padding: 12px;
+    background: #151515;
+    color: white;
+    padding: 20px 12px;
+    margin: 20px 0;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-align: center;
     gap: 8px;
-    margin-bottom: 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
+}
+
+.j4-score span {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .j4-score strong {
-    font-size: 1.35rem;
-    color: #ffd000;
+    color: #f5c400;
+    font-size: 28px;
 }
 
 .j4-infos {
-    background-color: #1b1b1b;
+    background: #f7f7f7;
+    padding: 15px;
+    border-left: 4px solid #198754;
     border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 14px;
-    font-size: 0.88rem;
 }
 
 .j4-infos p {
-    margin: 4px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    color: #dddddd;
+    color: #555;
+    font-size: 14px;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.j4-infos strong {
+    color: #151515;
 }
 
 .j4-devise {
-    margin: 0;
-    padding-top: 10px;
-    border-top: 1px solid #2e2e2e;
+    background: #151515;
+    color: #f5c400;
     text-align: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #ffd000;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 20px;
 }
 
+/* ===== 5ÈME JOURNÉE ===== */
+
 .j5-card {
-    background-color: #161616;
-    color: #ffffff;
-    border: 1px solid #3a3a3a;
-    border-bottom: 4px solid #ffd000;
-    border-radius: 12px;
-    padding: 20px;
-    max-width: 420px;
-    font-family: system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    border-top: 5px solid #f5c400;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.j5-card:hover {
+    transform: translateY(-5px);
 }
 
 .j5-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .j5-journee {
-    font-size: 0.85rem;
-    color: #cccccc;
+    color: #555;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 .j5-badge {
-    background-color: #262626;
-    color: #ffffff;
-    border: 1px solid #777777;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
+    background: #fff0d6;
+    color: #b76b00;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .j5-titre {
-    margin: 0 0 10px 0;
-    font-size: 1.15rem;
-    color: #ffffff;
+    color: #151515;
+    font-size: 21px;
+    margin: 18px 0 12px;
 }
 
 .j5-resume {
-    margin: 0 0 14px 0;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #d4d4d4;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .j5-score {
-    background-color: #0f0f0f;
-    border-radius: 8px;
-    padding: 12px;
+    background: #151515;
+    color: white;
+    padding: 20px 12px;
+    margin: 20px 0;
+    border-radius: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    text-align: center;
     gap: 8px;
-    margin-bottom: 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
+}
+
+.j5-score span {
+    flex: 1;
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .j5-score strong {
-    font-size: 1.35rem;
-    color: #ffd000;
+    color: #f5c400;
+    font-size: 28px;
 }
 
 .j5-infos {
-    background-color: #202020;
+    background: #f7f7f7;
+    padding: 15px;
+    border-left: 4px solid #f5c400;
     border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 14px;
-    font-size: 0.88rem;
 }
 
 .j5-infos p {
-    margin: 4px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    color: #dddddd;
+    color: #555;
+    font-size: 14px;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.j5-infos strong {
+    color: #151515;
 }
 
 .j5-devise {
-    margin: 0;
-    padding-top: 10px;
-    border-top: 1px solid #2e2e2e;
+    background: #151515;
+    color: #f5c400;
     text-align: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: #ffd000;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+
+@media screen and (max-width: 600px) {
+
+    .j3-card,
+    .j4-card,
+    .j5-card {
+        padding: 17px;
+        margin-bottom: 18px;
+    }
+
+    .j3-titre,
+    .j4-titre,
+    .j5-titre {
+        font-size: 18px;
+    }
+
+    .j3-score,
+    .j4-score,
+    .j5-score {
+        padding: 15px 7px;
+    }
+
+    .j3-score span,
+    .j4-score span,
+    .j5-score span {
+        font-size: 10px;
+    }
+
+    .j3-score strong,
+    .j4-score strong,
+    .j5-score strong {
+        font-size: 22px;
+    }
+
+    .j3-devise,
+    .j4-devise,
+    .j5-devise {
+        font-size: 10px;
+    }
 }
 
 /* ========== CONTACT / RÉSEAUX SOCIAUX ========== */
