@@ -445,6 +445,26 @@ nav a:hover::after {
 .effectif-table td:first-child {
     font-weight: 900;
 }
+/* MISE EN VALEUR D'ALIZE FORT AU CLASSEMENT */
+
+.effectif-table tbody tr.ligne-alize {
+    background: linear-gradient(90deg, #ffcc00, #ffe680);
+    color: #111111;
+    font-weight: 900;
+}
+
+.effectif-table tbody tr.ligne-alize td {
+    color: #111111;
+    border-color: #d6a900;
+}
+
+.effectif-table tbody tr.ligne-alize td:nth-child(2) {
+    font-weight: 900;
+}
+
+.effectif-table tbody tr.ligne-alize:hover {
+    background: #ffdb4d;
+}
 
 /* ========== EFFECTIF DES JOUEURS ========== */
 
