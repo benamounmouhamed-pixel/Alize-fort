@@ -606,6 +606,285 @@ nav a:hover::after {
     color: #555;
     font-size: 14px;
 }
+.j3-card {
+    background-color: #181818;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-top: 4px solid #ffd000;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 420px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.j3-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.j3-journee {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.j3-badge {
+    background-color: #2b2b2b;
+    color: #ffd000;
+    border: 1px solid #ffd000;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.j3-titre {
+    margin: 0 0 10px 0;
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.j3-resume {
+    margin: 0 0 14px 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #d4d4d4;
+}
+
+.j3-score {
+    background-color: #101010;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.j3-score strong {
+    font-size: 1.35rem;
+    color: #ffd000;
+}
+
+.j3-buteurs {
+    background-color: #222222;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+}
+
+.j3-buteurs h4 {
+    margin: 0 0 8px 0;
+    font-size: 0.82rem;
+    color: #ffd000;
+    text-transform: uppercase;
+}
+
+.j3-buteurs p {
+    margin: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #dddddd;
+}
+
+.j3-devise {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #2e2e2e;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffd000;
+}
+
+.j4-card {
+    background-color: #141414;
+    color: #ffffff;
+    border: 1px solid #ffd000;
+    border-left: 5px solid #ffd000;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 420px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.j4-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.j4-journee {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.j4-badge {
+    background-color: #ffd000;
+    color: #111111;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.j4-titre {
+    margin: 0 0 10px 0;
+    font-size: 1.15rem;
+    color: #ffd000;
+}
+
+.j4-resume {
+    margin: 0 0 14px 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #d4d4d4;
+}
+
+.j4-score {
+    background-color: #1f1f1f;
+    border: 1px solid rgba(255, 208, 0, 0.35);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.j4-score strong {
+    font-size: 1.35rem;
+    color: #ffd000;
+}
+
+.j4-infos {
+    background-color: #1b1b1b;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+}
+
+.j4-infos p {
+    margin: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #dddddd;
+}
+
+.j4-devise {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #2e2e2e;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffd000;
+}
+
+.j5-card {
+    background-color: #161616;
+    color: #ffffff;
+    border: 1px solid #3a3a3a;
+    border-bottom: 4px solid #ffd000;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 420px;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+.j5-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.j5-journee {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.j5-badge {
+    background-color: #262626;
+    color: #ffffff;
+    border: 1px solid #777777;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.j5-titre {
+    margin: 0 0 10px 0;
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.j5-resume {
+    margin: 0 0 14px 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #d4d4d4;
+}
+
+.j5-score {
+    background-color: #0f0f0f;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.j5-score strong {
+    font-size: 1.35rem;
+    color: #ffd000;
+}
+
+.j5-infos {
+    background-color: #202020;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+}
+
+.j5-infos p {
+    margin: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #dddddd;
+}
+
+.j5-devise {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #2e2e2e;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffd000;
+}
 
 /* ========== CONTACT / RÉSEAUX SOCIAUX ========== */
 
