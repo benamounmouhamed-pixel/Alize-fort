@@ -1544,7 +1544,162 @@ footer a:hover {
     .actu-victoire .buteurs {
         padding: 14px;
     }
+/* =====================================
+   ACTUALITÉS - ALIZÉ FORT
+   6ème et 7ème journées
+   Couleurs : Jaune et Noir
+===================================== */
 
+.actu-card {
+    background: linear-gradient(145deg, #171717, #080808);
+    border: 2px solid #f5c400;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 30px 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+}
+
+.actu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(245, 196, 0, 0.2);
+}
+
+.actu-content {
+    padding: 25px;
+    color: white;
+}
+
+/* DATE ET CHAMPIONNAT */
+.actu-date {
+    color: #f5c400;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 12px;
+}
+
+/* BADGE VICTOIRE */
+.badge-victoire {
+    display: inline-block;
+    background: #f5c400;
+    color: #111;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-weight: 900;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+/* TITRE */
+.actu-content h3 {
+    color: #f5c400;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 15px 0;
+    line-height: 1.4;
+}
+
+/* DESCRIPTION */
+.actu-content > p:not(.actu-date):not(.message-victoire) {
+    color: #ddd;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* SCORE DU MATCH */
+.score-match {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    background: #f5c400;
+    color: #111;
+    padding: 22px 12px;
+    border-radius: 12px;
+    margin: 25px 0;
+    text-align: center;
+    font-weight: 900;
+}
+
+.score-match span {
+    flex: 1;
+    font-size: 14px;
+}
+
+.score-match strong {
+    font-size: 32px;
+    white-space: nowrap;
+}
+
+/* BUTEURS ET HOMME DU MATCH */
+.buteurs {
+    background: #222;
+    border-left: 5px solid #f5c400;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.buteurs h4 {
+    color: #f5c400;
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.buteurs p {
+    color: white;
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.buteurs strong {
+    color: #f5c400;
+}
+
+/* MESSAGE FINAL */
+.message-victoire {
+    color: #f5c400;
+    text-align: center;
+    font-weight: 900;
+    font-size: 15px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #444;
+    letter-spacing: 1px;
+}
+
+/* VERSION MOBILE */
+@media screen and (max-width: 600px) {
+
+    .actu-content {
+        padding: 18px;
+    }
+
+    .actu-content h3 {
+        font-size: 20px;
+    }
+
+    .score-match {
+        padding: 16px 5px;
+    }
+
+    .score-match span {
+        font-size: 11px;
+    }
+
+    .score-match strong {
+        font-size: 24px;
+    }
+
+    .actu-content > p:not(.actu-date):not(.message-victoire) {
+        font-size: 14px;
+    }
+}
     .actu-victoire .buteurs p {
         padding: 10px;
     }
