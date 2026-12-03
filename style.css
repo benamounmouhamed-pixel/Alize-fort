@@ -1700,6 +1700,47 @@ footer a:hover {
         font-size: 14px;
     }
 }
+.actu-coupe {
+    background: #111;
+    color: white;
+    border: 2px solid #f5c400;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.actu-coupe h3 {
+    color: #f5c400;
+}
+
+.actu-coupe p {
+    line-height: 1.7;
+}
+
+.match-coupe {
+    background: #f5c400;
+    color: #111;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.match-coupe strong {
+    margin: 0 10px;
+}
+
+.actu-coupe h4,
+.signature {
+    color: #f5c400;
+}
+
+.signature {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+}   
     .actu-victoire .buteurs p {
         padding: 10px;
     }
