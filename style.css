@@ -1,0 +1,1151 @@
+/* ==================================================
+   ALIZÉ FORT DE SALIMANI HAMBOU
+   STYLE OFFICIEL — NOIR / JAUNE / BLANC
+   Responsive • Animations • Design moderne
+================================================== */
+
+:root {
+    --black: #101010;
+    --black-soft: #191919;
+    --black-card: #202020;
+    --yellow: #ffcc00;
+    --yellow-dark: #e8b500;
+    --white: #ffffff;
+    --gray: #b9b9b9;
+    --light: #f5f5f5;
+    --border: #e5e5e5;
+    --shadow: 0 12px 30px rgba(0, 0, 0, .10);
+    --shadow-dark: 0 15px 35px rgba(0, 0, 0, .25);
+    --radius: 14px;
+    --transition: .3s ease;
+}
+
+/* ========== BASE ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light);
+    color: var(--black);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+:focus-visible {
+    outline: 3px solid var(--yellow-dark);
+    outline-offset: 4px;
+}
+
+/* ========== EN-TÊTE ========== */
+
+header {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 18px 6%;
+    background: var(--black);
+    color: var(--white);
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+header img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    transition: transform .4s ease;
+}
+
+header img:hover {
+    transform: rotate(-5deg) scale(1.06);
+}
+
+header h1 {
+    color: var(--yellow);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+header p {
+    margin-top: 5px;
+    color: #e0e0e0;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* ========== NAVIGATION ========== */
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+nav a {
+    position: relative;
+    display: inline-block;
+    padding: 10px 12px;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 5px;
+    height: 2px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition);
+}
+
+nav a:hover {
+    color: var(--yellow);
+    background: rgba(255, 204, 0, .08);
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ========== ACCUEIL / HERO ========== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 490px;
+    padding: 90px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(255, 204, 0, .15),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #080808, #202020 65%, #111111);
+    border-bottom: 7px solid var(--yellow);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -100px;
+    right: -100px;
+    width: 360px;
+    height: 360px;
+    border: 45px solid rgba(255, 204, 0, .08);
+    border-radius: 50%;
+    animation: floatCircle 8s ease-in-out infinite;
+}
+
+.hero::after {
+    content: "ALIZÉ FORT";
+    position: absolute;
+    z-index: -1;
+    right: -20px;
+    bottom: -45px;
+    color: rgba(255, 204, 0, .055);
+    font-size: clamp(65px, 13vw, 175px);
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.hero h2 {
+    max-width: 850px;
+    font-size: clamp(34px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    animation: fadeUp .8s ease both;
+}
+
+.hero h2 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    max-width: 650px;
+    margin-top: 22px;
+    color: #e0e0e0;
+    font-size: 17px;
+    animation: fadeUp .8s .15s ease both;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+    animation: fadeUp .8s .3s ease both;
+}
+
+/* ========== BOUTONS ========== */
+
+.btn-lire-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    background: var(--yellow);
+    color: var(--black);
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.btn-lire-plus:hover {
+    background: transparent;
+    color: var(--yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 204, 0, .12);
+}
+
+.btn-lire-plus:active {
+    transform: scale(.97);
+}
+
+/* ========== SECTIONS ========== */
+
+.section,
+.section-actualites {
+    padding: 70px 6%;
+    scroll-margin-top: 20px;
+    animation: fadeUp .65s ease both;
+}
+
+.section:nth-of-type(even) {
+    background: var(--white);
+}
+
+.section h2,
+.section-actualites h2 {
+    position: relative;
+    margin-bottom: 36px;
+    padding-bottom: 15px;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.section h2::after,
+.section-actualites h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 78px;
+    height: 5px;
+    background: var(--yellow);
+    border-radius: 5px;
+}
+
+.section p,
+.section-actualites > p {
+    margin-bottom: 15px;
+}
+
+/* ========== CARTES DES MATCHS ========== */
+
+.matchs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.carte-match {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--yellow);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-match::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: -45px;
+    width: 120px;
+    height: 120px;
+    border: 20px solid rgba(255, 204, 0, .08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.carte-match:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, .16);
+}
+
+.carte-match.domicile {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--yellow);
+}
+
+.carte-match.exterieur {
+    border-top-color: #777;
+}
+
+.journee {
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.equipes {
+    margin: 12px 0;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.lieu {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+/* ========== CLASSEMENT ========== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.effectif-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+.effectif-table th {
+    padding: 16px 14px;
+    background: var(--black);
+    color: var(--yellow);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.effectif-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eaeaea;
+    font-size: 14px;
+}
+
+.effectif-table tbody tr {
+    transition: background var(--transition);
+}
+
+.effectif-table tbody tr:nth-child(even) {
+    background: #f8f8f8;
+}
+
+.effectif-table tbody tr:hover {
+    background: #fff2b3;
+}
+
+.effectif-table td:first-child {
+    font-weight: 900;
+}
+
+.effectif-table tbody tr.ligne-alize {
+    background: linear-gradient(90deg, #ffcc00, #ffe680);
+    color: #111111;
+    font-weight: 900;
+}
+
+.effectif-table tbody tr.ligne-alize td {
+    color: #111111;
+    border-color: #d6a900;
+}
+
+.effectif-table tbody tr.ligne-alize td:nth-child(2) {
+    font-weight: 900;
+}
+
+.effectif-table tbody tr.ligne-alize:hover {
+    background: #ffdb4d;
+}
+
+/* ========== EFFECTIF DES JOUEURS ========== */
+
+.categorie-poste {
+    display: block;
+    margin: 28px 0 24px;
+}
+
+.categorie-poste h3 {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 11px 18px;
+    background: var(--black);
+    color: var(--yellow);
+    border-left: 5px solid var(--yellow);
+    border-radius: 0 6px 6px 0;
+    font-size: 17px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.joueurs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+}
+
+.carte-joueur {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 14px 20px;
+    background: var(--white);
+    text-align: center;
+    border: 1px solid var(--border);
+    border-bottom: 5px solid var(--yellow);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.carte-joueur:hover {
+    transform: translateY(-7px);
+    background: var(--black);
+    color: var(--white);
+    box-shadow: var(--shadow-dark);
+}
+
+.carte-joueur img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto 14px;
+    object-fit: cover;
+    object-position: top center;
+    background: var(--black);
+    border: 2px solid var(--yellow);
+    border-radius: 10px;
+    transition: transform .4s ease;
+}
+
+.carte-joueur:hover img {
+    transform: scale(1.03);
+}
+
+.nom-joueur {
+    display: block;
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.35;
+}
+
+.poste-joueur {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 11px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+/* ========== ACTUALITÉS ========== */
+
+.section-actualites {
+    background: #eeeeee;
+}
+
+.actualites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 26px;
+}
+
+.actu-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid #e8e8e8;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.actu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .16);
+}
+
+.actu-img-container {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.actu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.actu-card:hover .actu-img {
+    transform: scale(1.07);
+}
+
+.actu-img-container .actu-date {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    margin: 0;
+}
+
+.actu-date {
+    display: inline-block;
+    padding: 5px 10px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.actu-content {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.actu-content h3 {
+    margin: 12px 0;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.actu-content p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Cartes Victoire / Match / Coupe */
+.actu-victoire,
+.actu-coupe,
+.j3-card,
+.j4-card,
+.j5-card {
+    background: linear-gradient(145deg, #1b1b1b, #0c0c0c);
+    color: var(--white);
+    border: 1px solid #333;
+    border-top: 5px solid var(--yellow);
+    padding: 22px;
+}
+
+.j4-card {
+    border-top-color: #198754;
+}
+
+.actu-victoire .actu-content,
+.actu-coupe .actu-content {
+    padding: 0;
+    height: 100%;
+}
+
+.actu-victoire .actu-date,
+.actu-coupe .actu-date,
+.j3-journee,
+.j4-journee,
+.j5-journee {
+    background: transparent;
+    color: #cccccc;
+    padding: 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.badge-victoire,
+.badge-coupe,
+.j3-badge,
+.j4-badge,
+.j5-badge {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 12px;
+    padding: 6px 14px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.badge-coupe {
+    background: #2b2611;
+    color: var(--yellow);
+    border: 1px solid var(--yellow);
+    letter-spacing: 0.8px;
+}
+
+.j3-badge,
+.j5-badge {
+    background: #fff0d6;
+    color: #9a5800;
+}
+
+.j4-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.actu-victoire h3,
+.actu-coupe h3,
+.j3-titre,
+.j4-titre,
+.j5-titre {
+    color: var(--yellow);
+    font-size: 21px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 14px 0 12px;
+}
+
+.actu-victoire .actu-content p,
+.actu-coupe .actu-content > p:not(.actu-date):not(.message-coupe),
+.j3-resume,
+.j4-resume,
+.j5-resume {
+    color: #dddddd;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.score-match,
+.j3-score,
+.j4-score,
+.j5-score,
+.match-coupe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 18px 12px;
+    background: #080808;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.match-coupe {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 18px 14px;
+    font-weight: 900;
+}
+
+.match-coupe span {
+    flex: 1;
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.4;
+}
+
+.match-coupe strong {
+    color: var(--black);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.score-match span,
+.j3-score span,
+.j4-score span,
+.j5-score span {
+    flex: 1;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.score-match strong,
+.j3-score strong,
+.j4-score strong,
+.j5-score strong {
+    color: var(--yellow);
+    font-size: 28px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.buteurs,
+.j3-buteurs,
+.j4-infos,
+.j5-infos,
+.focus-championnat {
+    margin-top: 14px;
+    padding: 15px;
+    background: #222222;
+    border-left: 4px solid var(--yellow);
+    border-radius: 8px;
+}
+
+.j4-infos {
+    border-left-color: #198754;
+}
+
+.buteurs h4,
+.j3-buteurs h4,
+.focus-championnat h4 {
+    color: var(--yellow);
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.buteurs p,
+.j3-buteurs p,
+.j4-infos p,
+.j5-infos p,
+.focus-championnat p {
+    margin: 6px 0;
+    color: #eeeeee;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.message-victoire,
+.message-coupe,
+.j3-devise,
+.j4-devise,
+.j5-devise {
+    display: block;
+    margin-top: auto;
+    padding-top: 16px;
+    color: var(--yellow);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+/* ========== CONTACT / RÉSEAUX SOCIAUX ========== */
+
+.reseaux-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.btn-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border: 2px solid var(--yellow);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 900;
+    transition: var(--transition);
+}
+
+.btn-social.facebook {
+    background: var(--black);
+    color: var(--white);
+}
+
+.btn-social.whatsapp {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.btn-social:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.btn-social.facebook:hover {
+    color: var(--yellow);
+}
+
+.btn-social.whatsapp:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+/* ========== PIED DE PAGE ========== */
+
+footer {
+    padding: 32px 6%;
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    border-top: 5px solid var(--yellow);
+}
+
+footer p {
+    margin: 6px 0;
+    color: #dedede;
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--yellow);
+    font-weight: 800;
+    transition: color var(--transition);
+}
+
+footer a:hover {
+    color: var(--white);
+}
+
+/* ========== ANIMATIONS ========== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(18px) rotate(8deg);
+    }
+}
+
+/* ========== TABLETTES ========== */
+
+@media (max-width: 900px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .logo-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    header img {
+        margin: 0 auto;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        padding: 9px 10px;
+    }
+
+    .hero {
+        min-height: 410px;
+        padding: 70px 6%;
+    }
+
+    .section,
+    .section-actualites {
+        padding: 55px 5%;
+    }
+}
+
+/* ========== MOBILES ========== */
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 5%;
+        gap: 15px;
+    }
+
+    header img {
+        width: 65px;
+        height: 65px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    header p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 7px;
+    }
+
+    nav a {
+        padding: 11px 5px;
+        background: #202020;
+        border: 1px solid #333;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    nav a::after {
+        display: none;
+    }
+
+    nav a:hover {
+        background: var(--yellow);
+        color: var(--black);
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 60px 6%;
+    }
+
+    .hero h2 {
+        font-size: clamp(31px, 9vw, 44px);
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero::before {
+        width: 220px;
+        height: 220px;
+        right: -100px;
+        top: -50px;
+        border-width: 28px;
+    }
+
+    .hero::after {
+        font-size: 65px;
+        bottom: -15px;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-lire-plus {
+        width: 100%;
+        text-align: center;
+    }
+
+    .section,
+    .section-actualites {
+        padding: 45px 5%;
+    }
+
+    .section h2,
+    .section-actualites h2 {
+        font-size: 27px;
+        margin-bottom: 28px;
+    }
+
+    .matchs-grid,
+    .actualites-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .joueurs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .carte-joueur {
+        padding: 10px 10px 14px;
+    }
+
+    .carte-joueur img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        margin: 0 auto 10px;
+        border-radius: 8px;
+    }
+
+    .nom-joueur {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .poste-joueur {
+        font-size: 10px;
+    }
+
+    .actu-img-container {
+        height: 210px;
+    }
+
+    .score-match strong,
+    .j3-score strong,
+    .j4-score strong,
+    .j5-score strong {
+        font-size: 22px;
+    }
+
+    .match-coupe span {
+        font-size: 10px;
+    }
+
+    .match-coupe strong {
+        font-size: 16px;
+    }
+
+    .reseaux-grid {
+        flex-direction: column;
+    }
+
+    .btn-social {
+        width: 100%;
+        text-align: center;
+    }
+
+    footer {
+        padding: 27px 5%;
+    }
+}
+
+/* ========== PETITS ÉCRANS ========== */
+
+@media (max-width: 360px) {
+    .joueurs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+}
+
+/* ========== ACCESSIBILITÉ ========== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
