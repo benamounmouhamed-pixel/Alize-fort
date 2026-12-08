@@ -1149,3 +1149,63 @@ footer a:hover {
         transition-duration: .01ms !important;
     }
 }
+
+/* ========== INTERACTIVITÉ JAVASCRIPT ========== */
+
+.filtres-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 26px;
+}
+
+.filtre-btn {
+    padding: 9px 16px;
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filtre-btn:hover {
+    background: var(--black);
+    color: var(--yellow);
+    transform: translateY(-2px);
+}
+
+.filtre-btn.actif {
+    background: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+}
+
+.btn-haut-page {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    display: none;
+    padding: 11px 16px;
+    background: var(--black);
+    color: var(--yellow);
+    border: 2px solid var(--yellow);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-dark);
+    transition: var(--transition);
+}
+
+.btn-haut-page:hover {
+    background: var(--yellow);
+    color: var(--black);
+    transform: translateY(-3px);
+}
