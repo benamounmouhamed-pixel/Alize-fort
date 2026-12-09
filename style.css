@@ -460,6 +460,23 @@ nav a:hover::after {
     background: #ffdb4d;
 }
 
+.club-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.logo-club {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--white);
+    padding: 2px;
+}
+
 /* ========== EFFECTIF DES JOUEURS ========== */
 
 .categorie-poste {
@@ -1105,6 +1122,15 @@ footer a:hover {
 
     .match-coupe strong {
         font-size: 16px;
+    }
+
+    .club-cell {
+        gap: 8px;
+    }
+
+    .logo-club {
+        width: 22px;
+        height: 22px;
     }
 
     .reseaux-grid {
