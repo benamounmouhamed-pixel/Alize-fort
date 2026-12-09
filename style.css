@@ -366,6 +366,25 @@ nav a:hover::after {
     border-top-color: #777;
 }
 
+.carte-match.prochain-match {
+    border: 2px solid var(--yellow);
+    box-shadow: 0 14px 32px rgba(255, 204, 0, .25);
+}
+
+.badge-prochain-match {
+    display: inline-block;
+    align-self: flex-start;
+    margin-bottom: 8px;
+    padding: 4px 10px;
+    background: var(--black);
+    color: var(--yellow);
+    border: 1px solid var(--yellow);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
 .journee {
     display: inline-block;
     align-self: flex-start;
@@ -386,9 +405,77 @@ nav a:hover::after {
     line-height: 1.4;
 }
 
+.match-duel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.match-equipe {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-match {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--white);
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.match-vs {
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--yellow-dark);
+    letter-spacing: 1px;
+}
+
 .lieu {
     font-size: 14px;
     opacity: 0.85;
+}
+
+/* ========== STATS CLÉS DE LA SAISON ========== */
+
+.stats-saison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin: 20px 0 30px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    background: var(--black);
+    color: var(--white);
+    border-bottom: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-valeur {
+    color: var(--yellow);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #e0e0e0;
 }
 
 /* ========== CLASSEMENT ========== */
@@ -478,6 +565,35 @@ nav a:hover::after {
 }
 
 /* ========== EFFECTIF DES JOUEURS ========== */
+
+.outils-effectif {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 18px 0 26px;
+}
+
+.outils-effectif .filtres-bar {
+    margin: 0;
+}
+
+.recherche-joueur {
+    width: 100%;
+    max-width: 420px;
+    padding: 11px 16px;
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.recherche-joueur:focus {
+    outline: none;
+    border-color: var(--yellow-dark);
+    box-shadow: 0 0 0 3px rgba(255, 204, 0, .25);
+}
 
 .categorie-poste {
     display: block;
@@ -846,6 +962,56 @@ nav a:hover::after {
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.8px;
+}
+
+/* ========== LIGHTBOX ACTUALITÉS ========== */
+
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(0, 0, 0, .9);
+}
+
+.lightbox-overlay.ouverte {
+    display: flex;
+}
+
+.lightbox-img {
+    max-width: 92vw;
+    max-height: 78vh;
+    border: 3px solid var(--yellow);
+    border-radius: 10px;
+    box-shadow: var(--shadow-dark);
+}
+
+.lightbox-caption {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
 }
 
 /* ========== CONTACT / RÉSEAUX SOCIAUX ========== */

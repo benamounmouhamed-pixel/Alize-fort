@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Helper pour créer une barre de boutons avec état actif
+    // Helper : barre de filtres avec état actif
     function creerBarreFiltres(options, onSelect) {
         const barre = document.createElement("div");
         barre.className = "filtres-bar";
@@ -43,35 +43,198 @@ document.addEventListener("DOMContentLoaded", () => {
         return barre;
     }
 
-    // 2. Filtre de l'effectif par poste
+    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match
+    const sectionCalendrier = document.querySelector("#calendrier");
+    const grilleMatchs = sectionCalendrier
+        ? sectionCalendrier.querySelector(".matchs-grid")
+        : null;
+    const cartesMatchs = grilleMatchs
+        ? Array.from(grilleMatchs.querySelectorAll(".carte-match"))
+        : [];
+
+    if (sectionCalendrier && grilleMatchs && cartesMatchs.length > 0) {
+        const barreCalendrier = creerBarreFiltres(
+            [
+                { label: "Tous les matchs", type: "all" },
+                { label: "Domicile (Salimani)", type: "domicile" },
+                { label: "Extérieur", type: "exterieur" }
+            ],
+            (opt) => {
+                cartesMatchs.forEach((carte) => {
+                    if (opt.type === "all") {
+                        carte.style.display = "";
+                    } else {
+                        carte.style.display = carte.classList.contains(opt.type) ? "" : "none";
+                    }
+                });
+            }
+        );
+        grilleMatchs.parentNode.insertBefore(barreCalendrier, grilleMatchs);
+
+        // Correspondance exacte vers le dossier LOGO/
+        const logosClubs = {
+            "alize fort": "LOGO/ALIZE FORT.png",
+            "petit harlem": "LOGO/PETIT HARLEM.jpg",
+            "ngaya club": "LOGO/NGAYA CLUB.jpg",
+            "kaz club": "LOGO/KAZ CLUB.jpg",
+            "dynamo club": "LOGO/DYNAMO CLUB CHAMLÉ.jpg",
+            "fc mvoumbari": "LOGO/FC MVOUMBARI.jpg",
+            "a.s.i.m": "LOGO/ASIM CLUB.jpg",
+            "fc mdjoiezi": "LOGO/FC MDJOIEZI.jpg",
+            "fc mtsamdou": "LOGO/FC MTSAMDOU.jpg",
+            "twamaya club": "LOGO/TWAMAYA CLUB.jpg",
+            "enfant des comores": "LOGO/ENFANTS DES COMORES.jpg",
+            "ajsd club": "LOGO/AJSD CLUB.jpg",
+            "avenir club": "LOGO/AVENIR CLUB.jpg",
+            "us selea": "LOGO/US SELEA.jpg",
+            "us mbeni": "LOGO/USM.jpg",
+            "jacm": "LOGO/JACM.jpg",
+            "mlaouni club": "LOGO/FC MLAOUNI.jpg"
+        };
+
+        const normaliser = (txt) =>
+            txt
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+        const moisFr = {
+            janvier: 0,
+            fevrier: 1,
+            mars: 2,
+            avril: 3,
+            mai: 4,
+            juin: 5,
+            juillet: 6,
+            aout: 7,
+            septembre: 8,
+            octobre: 9,
+            novembre: 10,
+            decembre: 11
+        };
+
+        const aujourdhui = new Date();
+        aujourdhui.setHours(0, 0, 0, 0);
+        let prochainMatchTrouve = false;
+
+        cartesMatchs.forEach((carte) => {
+            // Injection des logos des deux équipes
+            const elEquipes = carte.querySelector(".equipes");
+            if (elEquipes && elEquipes.textContent.includes(" vs ")) {
+                const [nomDom, nomExt] = elEquipes.textContent.split(" vs ");
+                const srcDom = logosClubs[normaliser(nomDom)];
+                const srcExt = logosClubs[normaliser(nomExt)];
+
+                elEquipes.innerHTML = `
+                    <span class="match-duel">
+                        <span class="match-equipe">
+                            ${srcDom ? `<img src="${srcDom}" alt="" class="logo-match" loading="lazy" onerror="this.style.display='none';">` : ""}
+                            <span>${nomDom.trim()}</span>
+                        </span>
+                        <span class="match-vs">VS</span>
+                        <span class="match-equipe">
+                            ${srcExt ? `<img src="${srcExt}" alt="" class="logo-match" loading="lazy" onerror="this.style.display='none';">` : ""}
+                            <span>${nomExt.trim()}</span>
+                        </span>
+                    </span>
+                `;
+            }
+
+            // Détection automatique du prochain match
+            if (!prochainMatchTrouve) {
+                const texteJournee = normaliser(carte.querySelector(".journee")?.textContent || "");
+                const matchDate = texteJournee.match(/(\d{1,2})(?:er)?\s+([a-z]+)\s+(\d{4})/);
+                if (matchDate) {
+                    const jour = parseInt(matchDate[1], 10);
+                    const mois = moisFr[matchDate[2]];
+                    const annee = parseInt(matchDate[3], 10);
+                    if (mois !== undefined) {
+                        const dateMatch = new Date(annee, mois, jour);
+                        if (dateMatch >= aujourdhui) {
+                            prochainMatchTrouve = true;
+                            carte.classList.add("prochain-match");
+                            const badge = document.createElement("span");
+                            badge.className = "badge-prochain-match";
+                            badge.textContent = "🔥 Prochain match";
+                            carte.insertBefore(badge, carte.firstChild);
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // 3. Effectif : filtre par poste + barre de recherche par nom
     const sectionEffectif = document.querySelector("#effectif");
     const blocsPostes = sectionEffectif
         ? Array.from(sectionEffectif.querySelectorAll(".categorie-poste"))
         : [];
 
     if (sectionEffectif && blocsPostes.length > 0) {
-        const filtresPoste = [
-            { label: "Tous", motCle: "" },
-            { label: "Gardiens", motCle: "Gardien" },
-            { label: "Défenseurs", motCle: "Défenseur" },
-            { label: "Milieux", motCle: "Milieu" },
-            { label: "Attaquants", motCle: "Attaquant" }
-        ];
+        let posteActif = "";
+        let rechercheActive = "";
 
-        const barrePostes = creerBarreFiltres(filtresPoste, (opt) => {
-            blocsPostes.forEach((bloc) => {
-                const correspond = !opt.motCle || bloc.textContent.includes(opt.motCle);
-                bloc.style.display = correspond ? "" : "none";
-            });
+        const outilsEffectif = document.createElement("div");
+        outilsEffectif.className = "outils-effectif";
+
+        const barrePostes = creerBarreFiltres(
+            [
+                { label: "Tous", motCle: "" },
+                { label: "Gardiens (2)", motCle: "Gardien" },
+                { label: "Défenseurs (6)", motCle: "Défenseur" },
+                { label: "Milieux (6)", motCle: "Milieu" },
+                { label: "Attaquants (10)", motCle: "Attaquant" }
+            ],
+            (opt) => {
+                posteActif = opt.motCle;
+                filtrerEffectif();
+            }
+        );
+
+        const inputRecherche = document.createElement("input");
+        inputRecherche.type = "search";
+        inputRecherche.className = "recherche-joueur";
+        inputRecherche.placeholder = "🔍 Rechercher un joueur (ex: C7, Djabir, Badrani...)";
+        inputRecherche.setAttribute("aria-label", "Rechercher un joueur dans l'effectif");
+
+        inputRecherche.addEventListener("input", () => {
+            rechercheActive = inputRecherche.value.trim().toLowerCase();
+            filtrerEffectif();
         });
+
+        function filtrerEffectif() {
+            blocsPostes.forEach((bloc) => {
+                const correspondPoste = !posteActif || bloc.textContent.includes(posteActif);
+                if (!correspondPoste) {
+                    bloc.style.display = "none";
+                    return;
+                }
+
+                const cartesJoueurs = Array.from(bloc.querySelectorAll(".carte-joueur"));
+                let visibles = 0;
+
+                cartesJoueurs.forEach((carte) => {
+                    const nom = (carte.querySelector(".nom-joueur")?.textContent || "").toLowerCase();
+                    const matchNom = !rechercheActive || nom.includes(rechercheActive);
+                    carte.style.display = matchNom ? "" : "none";
+                    if (matchNom) visibles++;
+                });
+
+                bloc.style.display = visibles > 0 ? "" : "none";
+            });
+        }
+
+        outilsEffectif.appendChild(barrePostes);
+        outilsEffectif.appendChild(inputRecherche);
 
         const introEffectif = sectionEffectif.querySelector("p");
         if (introEffectif) {
-            introEffectif.insertAdjacentElement("afterend", barrePostes);
+            introEffectif.insertAdjacentElement("afterend", outilsEffectif);
         }
     }
 
-    // 3. Filtre des actualités
+    // 4. Actualités : filtres + Lightbox pour agrandir les photos
     const sectionActus = document.querySelector("#actualites");
     const grilleActus = sectionActus
         ? sectionActus.querySelector(".actualites-grid")
@@ -81,34 +244,74 @@ document.addEventListener("DOMContentLoaded", () => {
         : [];
 
     if (sectionActus && grilleActus && cartesActus.length > 0) {
-        const filtresActus = [
-            { label: "Toutes", type: "all" },
-            { label: "Victoires", type: "victoire" },
-            { label: "Matchs nuls", type: "nul" },
-            { label: "Coupe", type: "coupe" }
-        ];
+        const barreActus = creerBarreFiltres(
+            [
+                { label: "Toutes", type: "all" },
+                { label: "Victoires", type: "victoire" },
+                { label: "Matchs nuls", type: "nul" },
+                { label: "Coupe", type: "coupe" }
+            ],
+            (opt) => {
+                cartesActus.forEach((carte) => {
+                    const texte = carte.textContent.toUpperCase();
+                    let visible = true;
 
-        const barreActus = creerBarreFiltres(filtresActus, (opt) => {
-            cartesActus.forEach((carte) => {
-                const texte = carte.textContent.toUpperCase();
-                let visible = true;
+                    if (opt.type === "victoire") {
+                        visible = texte.includes("VICTOIRE");
+                    } else if (opt.type === "nul") {
+                        visible = texte.includes("MATCH NUL");
+                    } else if (opt.type === "coupe") {
+                        visible = carte.classList.contains("actu-coupe") || texte.includes("COUPE");
+                    }
 
-                if (opt.type === "victoire") {
-                    visible = texte.includes("VICTOIRE");
-                } else if (opt.type === "nul") {
-                    visible = texte.includes("MATCH NUL");
-                } else if (opt.type === "coupe") {
-                    visible = carte.classList.contains("actu-coupe") || texte.includes("COUPE");
-                }
-
-                carte.style.display = visible ? "" : "none";
-            });
-        });
+                    carte.style.display = visible ? "" : "none";
+                });
+            }
+        );
 
         grilleActus.parentNode.insertBefore(barreActus, grilleActus);
+
+        // Lightbox sur les images d'actualités
+        const imagesActus = grilleActus.querySelectorAll(".actu-img");
+        if (imagesActus.length > 0) {
+            const lightbox = document.createElement("div");
+            lightbox.className = "lightbox-overlay";
+            lightbox.innerHTML = `
+                <button type="button" class="lightbox-close" aria-label="Fermer l'image">&times;</button>
+                <img src="" alt="" class="lightbox-img">
+                <p class="lightbox-caption"></p>
+            `;
+            document.body.appendChild(lightbox);
+
+            const lbImg = lightbox.querySelector(".lightbox-img");
+            const lbCaption = lightbox.querySelector(".lightbox-caption");
+            const lbClose = lightbox.querySelector(".lightbox-close");
+
+            const fermerLightbox = () => {
+                lightbox.classList.remove("ouverte");
+            };
+
+            imagesActus.forEach((img) => {
+                img.style.cursor = "zoom-in";
+                img.addEventListener("click", () => {
+                    lbImg.src = img.src;
+                    lbImg.alt = img.alt;
+                    lbCaption.textContent = img.alt;
+                    lightbox.classList.add("ouverte");
+                });
+            });
+
+            lbClose.addEventListener("click", fermerLightbox);
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) fermerLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") fermerLightbox();
+            });
+        }
     }
 
-    // 4. Bouton discret "↑ Haut"
+    // 5. Bouton discret "↑ Haut"
     const btnHaut = document.createElement("button");
     btnHaut.type = "button";
     btnHaut.className = "btn-haut-page";
@@ -119,9 +322,13 @@ document.addEventListener("DOMContentLoaded", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    window.addEventListener("scroll", () => {
-        btnHaut.style.display = window.scrollY > 400 ? "block" : "none";
-    }, { passive: true });
+    window.addEventListener(
+        "scroll",
+        () => {
+            btnHaut.style.display = window.scrollY > 400 ? "block" : "none";
+        },
+        { passive: true }
+    );
 
     document.body.appendChild(btnHaut);
 });
