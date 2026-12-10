@@ -1,5 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Défilement fluide sur les ancres (#...)
+    const burgerBtn = document.querySelector(".menu-burger");
+    const navMenu = document.querySelector("#nav-principale");
+    const liensNav = navMenu ? Array.from(navMenu.querySelectorAll('a[href^="#"]')) : [];
+
+    function fermerMenuMobile() {
+        if (!burgerBtn || !navMenu) return;
+        navMenu.classList.remove("ouvert");
+        burgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (burgerBtn && navMenu) {
+        burgerBtn.addEventListener("click", () => {
+            const estOuvert = navMenu.classList.toggle("ouvert");
+            burgerBtn.setAttribute("aria-expanded", estOuvert ? "true" : "false");
+        });
+    }
+
+    // 1. Défilement fluide sur les ancres (#...) + fermeture du menu mobile
     document.querySelectorAll('a[href^="#"]').forEach((lien) => {
         lien.addEventListener("click", (e) => {
             const idCible = lien.getAttribute("href");
@@ -8,10 +25,38 @@ document.addEventListener("DOMContentLoaded", () => {
             const cible = document.querySelector(idCible);
             if (cible) {
                 e.preventDefault();
+                fermerMenuMobile();
                 cible.scrollIntoView({ behavior: "smooth" });
             }
         });
     });
+
+    // Mise en surbrillance automatique du lien actif selon la section visible
+    const sectionsObservees = liensNav
+        .map((lien) => {
+            const id = lien.getAttribute("href");
+            const section = id ? document.querySelector(id) : null;
+            return section ? { lien, section } : null;
+        })
+        .filter(Boolean);
+
+    function mettreAJourLienActif() {
+        if (sectionsObservees.length === 0) return;
+        const positionScroll = window.scrollY + 130;
+        let sectionCourante = sectionsObservees[0];
+
+        sectionsObservees.forEach((item) => {
+            if (item.section.offsetTop <= positionScroll) {
+                sectionCourante = item;
+            }
+        });
+
+        liensNav.forEach((l) => l.classList.remove("active"));
+        sectionCourante.lien.classList.add("active");
+    }
+
+    window.addEventListener("scroll", mettreAJourLienActif, { passive: true });
+    mettreAJourLienActif();
 
     // Helper : barre de filtres avec état actif
     function creerBarreFiltres(options, onSelect) {
@@ -71,7 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         grilleMatchs.parentNode.insertBefore(barreCalendrier, grilleMatchs);
 
-        // Correspondance exacte vers le dossier LOGO/
         const logosClubs = {
             "alize fort": "LOGO/ALIZE FORT.png",
             "petit harlem": "LOGO/PETIT HARLEM.jpg",
@@ -119,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
         let prochainMatchTrouve = false;
 
         cartesMatchs.forEach((carte) => {
-            // Injection des logos des deux équipes
             const elEquipes = carte.querySelector(".equipes");
             if (elEquipes && elEquipes.textContent.includes(" vs ")) {
                 const [nomDom, nomExt] = elEquipes.textContent.split(" vs ");
@@ -141,7 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
             }
 
-            // Détection automatique du prochain match
             if (!prochainMatchTrouve) {
                 const texteJournee = normaliser(carte.querySelector(".journee")?.textContent || "");
                 const matchDate = texteJournee.match(/(\d{1,2})(?:er)?\s+([a-z]+)\s+(\d{4})/);
@@ -165,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 3. Effectif : filtre par poste + barre de recherche par nom
+    // 3. Effectif : compteur dynamique par poste + filtre + recherche par nom
     const sectionEffectif = document.querySelector("#effectif");
     const blocsPostes = sectionEffectif
         ? Array.from(sectionEffectif.querySelectorAll(".categorie-poste"))
@@ -175,16 +217,25 @@ document.addEventListener("DOMContentLoaded", () => {
         let posteActif = "";
         let rechercheActive = "";
 
+        const compterJoueurs = (motCle) => {
+            if (!motCle) {
+                return sectionEffectif.querySelectorAll(".carte-joueur").length;
+            }
+            return blocsPostes
+                .filter((bloc) => bloc.textContent.includes(motCle))
+                .reduce((total, bloc) => total + bloc.querySelectorAll(".carte-joueur").length, 0);
+        };
+
         const outilsEffectif = document.createElement("div");
         outilsEffectif.className = "outils-effectif";
 
         const barrePostes = creerBarreFiltres(
             [
-                { label: "Tous", motCle: "" },
-                { label: "Gardiens (2)", motCle: "Gardien" },
-                { label: "Défenseurs (6)", motCle: "Défenseur" },
-                { label: "Milieux (6)", motCle: "Milieu" },
-                { label: "Attaquants (10)", motCle: "Attaquant" }
+                { label: `Tous (${compterJoueurs("")})`, motCle: "" },
+                { label: `Gardiens (${compterJoueurs("Gardien")})`, motCle: "Gardien" },
+                { label: `Défenseurs (${compterJoueurs("Défenseur")})`, motCle: "Défenseur" },
+                { label: `Milieux (${compterJoueurs("Milieu")})`, motCle: "Milieu" },
+                { label: `Attaquants (${compterJoueurs("Attaquant")})`, motCle: "Attaquant" }
             ],
             (opt) => {
                 posteActif = opt.motCle;
@@ -271,7 +322,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         grilleActus.parentNode.insertBefore(barreActus, grilleActus);
 
-        // Lightbox sur les images d'actualités
         const imagesActus = grilleActus.querySelectorAll(".actu-img");
         if (imagesActus.length > 0) {
             const lightbox = document.createElement("div");
@@ -306,7 +356,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (e.target === lightbox) fermerLightbox();
             });
             document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape") fermerLightbox();
+                if (e.key === "Escape") {
+                    fermerLightbox();
+                    fermerMenuMobile();
+                }
             });
         }
     }

@@ -30,7 +30,7 @@
 }
 
 html {
-    scroll-padding-top: 25px;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -76,29 +76,30 @@ a {
 /* ========== EN-TÊTE ========== */
 
 header {
-    position: relative;
-    z-index: 100;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 22px;
-    padding: 18px 6%;
+    gap: 18px;
+    padding: 14px 6%;
     background: var(--black);
     color: var(--white);
     border-bottom: 4px solid var(--yellow);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .2);
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
 }
 
 header img {
-    width: 76px;
-    height: 76px;
+    width: 62px;
+    height: 62px;
     object-fit: contain;
     transition: transform .4s ease;
 }
@@ -109,18 +110,18 @@ header img:hover {
 
 header h1 {
     color: var(--yellow);
-    font-size: clamp(22px, 3vw, 34px);
+    font-size: clamp(20px, 2.8vw, 30px);
     font-weight: 900;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
 
 header p {
-    margin-top: 5px;
+    margin-top: 3px;
     color: #e0e0e0;
-    font-size: 12px;
-    letter-spacing: 3px;
+    font-size: 11px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
 }
 
@@ -132,13 +133,13 @@ nav ul {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 4px;
 }
 
 nav a {
     position: relative;
     display: inline-block;
-    padding: 10px 12px;
+    padding: 9px 11px;
     color: var(--white);
     font-size: 12px;
     font-weight: 800;
@@ -150,9 +151,9 @@ nav a {
 nav a::after {
     content: "";
     position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 5px;
+    left: 11px;
+    right: 11px;
+    bottom: 4px;
     height: 2px;
     background: var(--yellow);
     transform: scaleX(0);
@@ -160,13 +161,52 @@ nav a::after {
     transition: transform var(--transition);
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active {
     color: var(--yellow);
-    background: rgba(255, 204, 0, .08);
+    background: rgba(255, 204, 0, .12);
 }
 
-nav a:hover::after {
+nav a:hover::after,
+nav a.active::after {
     transform: scaleX(1);
+}
+
+/* Bouton burger (masqué sur grand écran) */
+.menu-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 9px;
+    background: var(--black-card);
+    border: 2px solid var(--yellow);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.menu-burger span {
+    display: block;
+    width: 100%;
+    height: 2.5px;
+    background: var(--yellow);
+    border-radius: 2px;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.menu-burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+}
+
+.menu-burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
 }
 
 /* ========== ACCUEIL / HERO ========== */
@@ -281,7 +321,7 @@ nav a:hover::after {
 .section,
 .section-actualites {
     padding: 70px 6%;
-    scroll-margin-top: 20px;
+    scroll-margin-top: 85px;
     animation: fadeUp .65s ease both;
 }
 
@@ -562,6 +602,83 @@ nav a:hover::after {
     border-radius: 4px;
     background: var(--white);
     padding: 2px;
+}
+
+/* ========== BUTEURS DE L'ÉQUIPE ========== */
+
+.buteurs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.carte-buteur {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid #2e2e2e;
+    border-top: 4px solid var(--yellow);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-buteur:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-dark);
+}
+
+.carte-buteur.vide {
+    grid-column: 1 / -1;
+    background: var(--white);
+    color: var(--black);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--yellow);
+    border-top-width: 1px;
+}
+
+.buteur-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 10px;
+    background: var(--yellow);
+    color: var(--black);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.carte-buteur h3 {
+    margin: 12px 0 6px;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--yellow);
+}
+
+.carte-buteur.vide h3 {
+    color: var(--black);
+}
+
+.carte-buteur p {
+    font-size: 14px;
+    color: #dddddd;
+    margin: 0;
+}
+
+.carte-buteur.vide p {
+    color: #555555;
+}
+
+.buteur-buts {
+    margin-top: 14px;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--yellow);
 }
 
 /* ========== EFFECTIF DES JOUEURS ========== */
@@ -1113,25 +1230,46 @@ footer a:hover {
 
 @media (max-width: 900px) {
     header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .logo-container {
-        flex-direction: column;
-        gap: 10px;
+        justify-content: space-between;
+        padding: 12px 5%;
     }
 
     header img {
-        margin: 0 auto;
+        width: 54px;
+        height: 54px;
+    }
+
+    .menu-burger {
+        display: flex;
     }
 
     nav {
+        display: none;
         width: 100%;
+        padding-top: 8px;
+    }
+
+    nav.ouvert {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
     }
 
     nav a {
-        padding: 9px 10px;
+        display: block;
+        width: 100%;
+        padding: 11px 14px;
+        background: var(--black-soft);
+        border: 1px solid #2c2c2c;
+        text-align: left;
+    }
+
+    nav a::after {
+        display: none;
     }
 
     .hero {
@@ -1148,47 +1286,13 @@ footer a:hover {
 /* ========== MOBILES ========== */
 
 @media (max-width: 600px) {
-    header {
-        padding: 20px 5%;
-        gap: 15px;
-    }
-
-    header img {
-        width: 65px;
-        height: 65px;
-    }
-
     header h1 {
-        font-size: 24px;
+        font-size: 21px;
     }
 
     header p {
         font-size: 10px;
         letter-spacing: 2px;
-    }
-
-    nav ul {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-        gap: 7px;
-    }
-
-    nav a {
-        padding: 11px 5px;
-        background: #202020;
-        border: 1px solid #333;
-        text-align: center;
-        font-size: 11px;
-    }
-
-    nav a::after {
-        display: none;
-    }
-
-    nav a:hover {
-        background: var(--yellow);
-        color: var(--black);
     }
 
     .hero {
