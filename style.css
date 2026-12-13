@@ -878,8 +878,9 @@ nav a.active::after {
     margin-bottom: 12px;
 }
 
-/* Cartes Victoire / Match / Coupe */
+/* Cartes Victoire / Défaite / Match / Coupe */
 .actu-victoire,
+.actu-defaite,
 .actu-coupe,
 .j3-card,
 .j4-card,
@@ -889,6 +890,11 @@ nav a.active::after {
     border: 1px solid #333;
     border-top: 5px solid var(--yellow);
     padding: 22px;
+}
+
+.actu-defaite {
+    border-top-color: #dc3545;
+    padding: 0;
 }
 
 .j4-card {
@@ -901,7 +907,15 @@ nav a.active::after {
     height: 100%;
 }
 
+.actu-defaite .actu-content {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
 .actu-victoire .actu-date,
+.actu-defaite .actu-date,
 .actu-coupe .actu-date,
 .j3-journee,
 .j4-journee,
@@ -913,7 +927,16 @@ nav a.active::after {
     letter-spacing: 1px;
 }
 
+.actu-defaite .actu-img-container .actu-date {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 5px 10px;
+    font-size: 11px;
+    letter-spacing: 0;
+}
+
 .badge-victoire,
+.badge-defaite,
 .badge-coupe,
 .j3-badge,
 .j4-badge,
@@ -928,6 +951,12 @@ nav a.active::after {
     font-size: 11px;
     font-weight: 900;
     text-transform: uppercase;
+}
+
+.badge-defaite {
+    background: #fee2e2;
+    color: #b91c1c;
+    margin-top: 0;
 }
 
 .badge-coupe {
@@ -949,6 +978,7 @@ nav a.active::after {
 }
 
 .actu-victoire h3,
+.actu-defaite h3,
 .actu-coupe h3,
 .j3-titre,
 .j4-titre,
@@ -961,6 +991,7 @@ nav a.active::after {
 }
 
 .actu-victoire .actu-content p,
+.actu-defaite .actu-content > p:not(.actu-date):not(.message-victoire),
 .actu-coupe .actu-content > p:not(.actu-date):not(.message-coupe),
 .j3-resume,
 .j4-resume,
