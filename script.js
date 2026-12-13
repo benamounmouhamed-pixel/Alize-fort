@@ -127,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "fc mdjoiezi": "LOGO/FC MDJOIEZI.jpg",
             "fc mtsamdou": "LOGO/FC MTSAMDOU.jpg",
             "twamaya club": "LOGO/TWAMAYA CLUB.jpg",
+            "twamaya fc": "LOGO/TWAMAYA CLUB.jpg",
             "enfant des comores": "LOGO/ENFANTS DES COMORES.jpg",
             "ajsd club": "LOGO/AJSD CLUB.jpg",
             "avenir club": "LOGO/AVENIR CLUB.jpg",
@@ -300,6 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 { label: "Toutes", type: "all" },
                 { label: "Victoires", type: "victoire" },
                 { label: "Matchs nuls", type: "nul" },
+                { label: "Défaites", type: "defaite" },
                 { label: "Coupe", type: "coupe" }
             ],
             (opt) => {
@@ -311,6 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         visible = texte.includes("VICTOIRE");
                     } else if (opt.type === "nul") {
                         visible = texte.includes("MATCH NUL");
+                    } else if (opt.type === "defaite") {
+                        visible = carte.classList.contains("actu-defaite") || texte.includes("DÉFAITE") || texte.includes("FIN DE SÉRIE");
                     } else if (opt.type === "coupe") {
                         visible = carte.classList.contains("actu-coupe") || texte.includes("COUPE");
                     }
