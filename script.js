@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return barre;
     }
 
-    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match
+    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match (J10)
     const sectionCalendrier = document.querySelector("#calendrier");
     const grilleMatchs = sectionCalendrier
         ? sectionCalendrier.querySelector(".matchs-grid")
@@ -144,24 +144,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 .replace(/[\u0300-\u036f]/g, "")
                 .trim();
 
-        const moisFr = {
-            janvier: 0,
-            fevrier: 1,
-            mars: 2,
-            avril: 3,
-            mai: 4,
-            juin: 5,
-            juillet: 6,
-            aout: 7,
-            septembre: 8,
-            octobre: 9,
-            novembre: 10,
-            decembre: 11
-        };
-
-        const aujourdhui = new Date();
-        aujourdhui.setHours(0, 0, 0, 0);
-        let prochainMatchTrouve = false;
+        const carteCibleProchain =
+            cartesMatchs.find((c) => c.dataset.prochainMatch === "true") ||
+            cartesMatchs.find((c) => /\bj10\b/i.test(c.querySelector(".journee")?.textContent || ""));
 
         cartesMatchs.forEach((carte) => {
             const elEquipes = carte.querySelector(".equipes");
@@ -185,24 +170,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
             }
 
-            if (!prochainMatchTrouve) {
-                const texteJournee = normaliser(carte.querySelector(".journee")?.textContent || "");
-                const matchDate = texteJournee.match(/(\d{1,2})(?:er)?\s+([a-z]+)\s+(\d{4})/);
-                if (matchDate) {
-                    const jour = parseInt(matchDate[1], 10);
-                    const mois = moisFr[matchDate[2]];
-                    const annee = parseInt(matchDate[3], 10);
-                    if (mois !== undefined) {
-                        const dateMatch = new Date(annee, mois, jour);
-                        if (dateMatch >= aujourdhui) {
-                            prochainMatchTrouve = true;
-                            carte.classList.add("prochain-match");
-                            const badge = document.createElement("span");
-                            badge.className = "badge-prochain-match";
-                            badge.textContent = "🔥 Prochain match";
-                            carte.insertBefore(badge, carte.firstChild);
-                        }
-                    }
+            if (carte === carteCibleProchain) {
+                carte.classList.add("prochain-match");
+                if (!carte.querySelector(".badge-prochain-match")) {
+                    const badge = document.createElement("span");
+                    badge.className = "badge-prochain-match";
+                    badge.textContent = "🔥 Prochain match";
+                    carte.insertBefore(badge, carte.firstChild);
                 }
             }
         });
