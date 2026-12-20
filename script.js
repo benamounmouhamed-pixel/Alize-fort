@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return barre;
     }
 
-    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match (J11)
+    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match (J12)
     const sectionCalendrier = document.querySelector("#calendrier");
     const grilleMatchs = sectionCalendrier
         ? sectionCalendrier.querySelector(".matchs-grid")
@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const carteCibleProchain =
             cartesMatchs.find((c) => c.dataset.prochainMatch === "true") ||
-            cartesMatchs.find((c) => /\bj11\b/i.test(c.querySelector(".journee")?.textContent || ""));
+            cartesMatchs.find((c) => /\bj12\b/i.test(c.querySelector(".journee")?.textContent || ""));
 
         cartesMatchs.forEach((carte) => {
             const elEquipes = carte.querySelector(".equipes");
