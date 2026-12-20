@@ -158,12 +158,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 elEquipes.innerHTML = `
                     <span class="match-duel">
                         <span class="match-equipe">
-                            ${srcDom ? `<img src="${srcDom}" alt="" class="logo-match" loading="lazy" onerror="this.style.display='none';">` : ""}
+                            ${srcDom ? `<img src="${srcDom}" alt="" class="logo-match" width="26" height="26" onerror="this.style.display='none';">` : ""}
                             <span>${nomDom.trim()}</span>
                         </span>
                         <span class="match-vs">VS</span>
                         <span class="match-equipe">
-                            ${srcExt ? `<img src="${srcExt}" alt="" class="logo-match" loading="lazy" onerror="this.style.display='none';">` : ""}
+                            ${srcExt ? `<img src="${srcExt}" alt="" class="logo-match" width="26" height="26" onerror="this.style.display='none';">` : ""}
                             <span>${nomExt.trim()}</span>
                         </span>
                     </span>
@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
             imagesActus.forEach((img) => {
                 img.style.cursor = "zoom-in";
                 img.addEventListener("click", () => {
-                    lbImg.src = img.src;
+                    lbImg.src = img.currentSrc || img.src;
                     lbImg.alt = img.alt;
                     lbCaption.textContent = img.alt;
                     lightbox.classList.add("ouverte");

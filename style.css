@@ -523,6 +523,7 @@ nav a.active::after {
 .table-responsive {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border-radius: 10px;
     background: var(--white);
     box-shadow: var(--shadow);
@@ -1124,7 +1125,7 @@ nav a.active::after {
     justify-content: center;
     gap: 14px;
     padding: 24px;
-    background: rgba(0, 0, 0, .9);
+    background: rgba(0, 0, 0, .92);
 }
 
 .lightbox-overlay.ouverte {
@@ -1134,6 +1135,7 @@ nav a.active::after {
 .lightbox-img {
     max-width: 92vw;
     max-height: 78vh;
+    object-fit: contain;
     border: 3px solid var(--yellow);
     border-radius: 10px;
     box-shadow: var(--shadow-dark);
