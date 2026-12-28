@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "avenir club": "LOGO/AVENIR CLUB.jpg",
         "us selea": "LOGO/US SELEA.jpg",
         "us mbeni": "LOGO/USM.jpg",
+        "coin nord": "LOGO/COIN NORD.jpg",
         "jacm": "LOGO/JACM.jpg",
         "mlaouni club": "LOGO/FC MLAOUNI.jpg"
     };
