@@ -1,365 +1,280 @@
+/* ==================================================
+   ALIZÉ FORT DE SALIMANI HAMBOU
+   SCRIPT OFFICIEL — INTERACTIVITÉ & NAVIGATION
+================================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
-    const burgerBtn = document.querySelector(".menu-burger");
-    const navMenu = document.querySelector("#nav-principale");
-    const liensNav = navMenu ? Array.from(navMenu.querySelectorAll('a[href^="#"]')) : [];
+    const burger = document.querySelector(".menu-burger");
+    const nav = document.getElementById("nav-principale");
+    const navLinks = nav ? Array.from(nav.querySelectorAll("a")) : [];
 
-    function fermerMenuMobile() {
-        if (!burgerBtn || !navMenu) return;
-        navMenu.classList.remove("ouvert");
-        burgerBtn.setAttribute("aria-expanded", "false");
-    }
+    /* ========== MENU BURGER MOBILE ========== */
+    if (burger && nav) {
+        const fermerMenu = () => {
+            nav.classList.remove("ouvert");
+            burger.setAttribute("aria-expanded", "false");
+        };
 
-    if (burgerBtn && navMenu) {
-        burgerBtn.addEventListener("click", () => {
-            const estOuvert = navMenu.classList.toggle("ouvert");
-            burgerBtn.setAttribute("aria-expanded", estOuvert ? "true" : "false");
+        burger.addEventListener("click", () => {
+            const estOuvert = nav.classList.toggle("ouvert");
+            burger.setAttribute("aria-expanded", String(estOuvert));
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", fermerMenu);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") fermerMenu();
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 900) fermerMenu();
         });
     }
 
-    // 1. Défilement fluide sur les ancres (#...) + fermeture du menu mobile
-    document.querySelectorAll('a[href^="#"]').forEach((lien) => {
-        lien.addEventListener("click", (e) => {
-            const idCible = lien.getAttribute("href");
-            if (!idCible || idCible === "#") return;
+    /* ========== LIEN ACTIF AU DÉFILEMENT ========== */
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    const mettreAJourLienActif = () => {
+        const positionScroll = window.scrollY + 140;
+        let sectionActiveId = sections[0]?.id || "";
 
-            const cible = document.querySelector(idCible);
-            if (cible) {
-                e.preventDefault();
-                fermerMenuMobile();
-                cible.scrollIntoView({ behavior: "smooth" });
-            }
-        });
-    });
-
-    // Mise en surbrillance automatique du lien actif selon la section visible
-    const sectionsObservees = liensNav
-        .map((lien) => {
-            const id = lien.getAttribute("href");
-            const section = id ? document.querySelector(id) : null;
-            return section ? { lien, section } : null;
-        })
-        .filter(Boolean);
-
-    function mettreAJourLienActif() {
-        if (sectionsObservees.length === 0) return;
-        const positionScroll = window.scrollY + 130;
-        let sectionCourante = sectionsObservees[0];
-
-        sectionsObservees.forEach((item) => {
-            if (item.section.offsetTop <= positionScroll) {
-                sectionCourante = item;
+        sections.forEach((sec) => {
+            if (sec.offsetTop <= positionScroll) {
+                sectionActiveId = sec.id;
             }
         });
 
-        liensNav.forEach((l) => l.classList.remove("active"));
-        sectionCourante.lien.classList.add("active");
-    }
+        navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            link.classList.toggle("active", href === `#${sectionActiveId}`);
+        });
+    };
 
     window.addEventListener("scroll", mettreAJourLienActif, { passive: true });
     mettreAJourLienActif();
 
-    // Helper : barre de filtres avec état actif
-    function creerBarreFiltres(options, onSelect) {
-        const barre = document.createElement("div");
-        barre.className = "filtres-bar";
-        barre.setAttribute("role", "group");
-
-        const boutons = options.map((opt, index) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "filtre-btn" + (index === 0 ? " actif" : "");
-            btn.textContent = opt.label;
-            btn.setAttribute("aria-pressed", index === 0 ? "true" : "false");
-
-            btn.addEventListener("click", () => {
-                boutons.forEach((b) => {
-                    b.classList.remove("actif");
-                    b.setAttribute("aria-pressed", "false");
-                });
-                btn.classList.add("actif");
-                btn.setAttribute("aria-pressed", "true");
-                onSelect(opt);
-            });
-
-            barre.appendChild(btn);
-            return btn;
-        });
-
-        return barre;
+    /* ========== BADGE PROCHAIN MATCH ========== */
+    const prochainMatch = document.querySelector('[data-prochain-match="true"]');
+    if (prochainMatch && !prochainMatch.querySelector(".badge-prochain-match")) {
+        const badge = document.createElement("span");
+        badge.className = "badge-prochain-match";
+        badge.textContent = "Prochain match";
+        prochainMatch.prepend(badge);
     }
 
-    // 2. Calendrier : filtres Domicile / Extérieur, logos & prochain match (J12)
-    const sectionCalendrier = document.querySelector("#calendrier");
-    const grilleMatchs = sectionCalendrier
-        ? sectionCalendrier.querySelector(".matchs-grid")
-        : null;
-    const cartesMatchs = grilleMatchs
-        ? Array.from(grilleMatchs.querySelectorAll(".carte-match"))
-        : [];
+    /* ========== LOGOS DANS LE CALENDRIER ========== */
+    const logosClubs = {
+        "alize fort": "LOGO/ALIZE FORT.png",
+        "alizé fort": "LOGO/ALIZE FORT.png",
+        "petit harlem": "LOGO/PETIT HARLEM.jpg",
+        "ngaya club": "LOGO/NGAYA CLUB.jpg",
+        "kaz club": "LOGO/KAZ CLUB.jpg",
+        "dynamo club": "LOGO/DYNAMO CLUB CHAMLÉ.jpg",
+        "fc mvoumbari": "LOGO/FC MVOUMBARI.jpg",
+        "a.s.i.m": "LOGO/ASIM CLUB.jpg",
+        "fc mdjoiezi": "LOGO/FC MDJOIEZI.jpg",
+        "fc mtsamdou": "LOGO/FC MTSAMDOU.jpg",
+        "twamaya club": "LOGO/TWAMAYA CLUB.jpg",
+        "enfant des comores": "LOGO/ENFANTS DES COMORES.jpg",
+        "ajsd club": "LOGO/AJSD CLUB.jpg",
+        "avenir club": "LOGO/AVENIR CLUB.jpg",
+        "us selea": "LOGO/US SELEA.jpg",
+        "us mbeni": "LOGO/USM.jpg",
+        "jacm": "LOGO/JACM.jpg",
+        "mlaouni club": "LOGO/FC MLAOUNI.jpg"
+    };
 
-    if (sectionCalendrier && grilleMatchs && cartesMatchs.length > 0) {
-        const barreCalendrier = creerBarreFiltres(
-            [
-                { label: "Tous les matchs", type: "all" },
-                { label: "Domicile (Salimani)", type: "domicile" },
-                { label: "Extérieur", type: "exterieur" }
-            ],
-            (opt) => {
-                cartesMatchs.forEach((carte) => {
-                    if (opt.type === "all") {
-                        carte.style.display = "";
-                    } else {
-                        carte.style.display = carte.classList.contains(opt.type) ? "" : "none";
-                    }
-                });
+    document.querySelectorAll(".carte-match .equipes").forEach((el) => {
+        if (el.querySelector(".match-duel")) return;
+        const texte = el.textContent.trim();
+        const parties = texte.split(/\s+vs\s+/i);
+        if (parties.length !== 2) return;
+
+        const creerLigne = (nom) => {
+            const cle = nom.trim().toLowerCase();
+            const src = logosClubs[cle];
+            const ligne = document.createElement("span");
+            ligne.className = "match-equipe";
+
+            if (src) {
+                const img = document.createElement("img");
+                img.src = src;
+                img.alt = `Logo ${nom.trim()}`;
+                img.className = "logo-match";
+                img.width = 26;
+                img.height = 26;
+                img.loading = "lazy";
+                img.onerror = () => { img.style.display = "none"; };
+                ligne.appendChild(img);
             }
-        );
-        grilleMatchs.parentNode.insertBefore(barreCalendrier, grilleMatchs);
 
-        const logosClubs = {
-            "alize fort": "LOGO/ALIZE FORT.png",
-            "petit harlem": "LOGO/PETIT HARLEM.jpg",
-            "ngaya club": "LOGO/NGAYA CLUB.jpg",
-            "kaz club": "LOGO/KAZ CLUB.jpg",
-            "dynamo club": "LOGO/DYNAMO CLUB CHAMLÉ.jpg",
-            "fc mvoumbari": "LOGO/FC MVOUMBARI.jpg",
-            "a.s.i.m": "LOGO/ASIM CLUB.jpg",
-            "fc mdjoiezi": "LOGO/FC MDJOIEZI.jpg",
-            "fc mtsamdou": "LOGO/FC MTSAMDOU.jpg",
-            "twamaya club": "LOGO/TWAMAYA CLUB.jpg",
-            "twamaya fc": "LOGO/TWAMAYA CLUB.jpg",
-            "enfant des comores": "LOGO/ENFANTS DES COMORES.jpg",
-            "ajsd club": "LOGO/AJSD CLUB.jpg",
-            "avenir club": "LOGO/AVENIR CLUB.jpg",
-            "us selea": "LOGO/US SELEA.jpg",
-            "us mbeni": "LOGO/USM.jpg",
-            "jacm": "LOGO/JACM.jpg",
-            "mlaouni club": "LOGO/FC MLAOUNI.jpg"
+            const spanNom = document.createElement("span");
+            spanNom.textContent = nom.trim();
+            ligne.appendChild(spanNom);
+            return ligne;
         };
 
-        const normaliser = (txt) =>
-            txt
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .trim();
+        const duel = document.createElement("span");
+        duel.className = "match-duel";
 
-        const carteCibleProchain =
-            cartesMatchs.find((c) => c.dataset.prochainMatch === "true") ||
-            cartesMatchs.find((c) => /\bj12\b/i.test(c.querySelector(".journee")?.textContent || ""));
+        const vs = document.createElement("span");
+        vs.className = "match-vs";
+        vs.textContent = "VS";
 
-        cartesMatchs.forEach((carte) => {
-            const elEquipes = carte.querySelector(".equipes");
-            if (elEquipes && elEquipes.textContent.includes(" vs ")) {
-                const [nomDom, nomExt] = elEquipes.textContent.split(" vs ");
-                const srcDom = logosClubs[normaliser(nomDom)];
-                const srcExt = logosClubs[normaliser(nomExt)];
+        duel.append(creerLigne(parties[0]), vs, creerLigne(parties[1]));
+        el.textContent = "";
+        el.appendChild(duel);
+    });
 
-                elEquipes.innerHTML = `
-                    <span class="match-duel">
-                        <span class="match-equipe">
-                            ${srcDom ? `<img src="${srcDom}" alt="" class="logo-match" width="26" height="26" onerror="this.style.display='none';">` : ""}
-                            <span>${nomDom.trim()}</span>
-                        </span>
-                        <span class="match-vs">VS</span>
-                        <span class="match-equipe">
-                            ${srcExt ? `<img src="${srcExt}" alt="" class="logo-match" width="26" height="26" onerror="this.style.display='none';">` : ""}
-                            <span>${nomExt.trim()}</span>
-                        </span>
-                    </span>
-                `;
-            }
+    /* ========== FILTRES & RECHERCHE EFFECTIF ========== */
+    const sectionEffectif = document.getElementById("effectif");
+    if (sectionEffectif) {
+        const categories = Array.from(sectionEffectif.querySelectorAll(".categorie-poste"));
+        const cartesJoueurs = Array.from(sectionEffectif.querySelectorAll(".carte-joueur"));
 
-            if (carte === carteCibleProchain) {
-                carte.classList.add("prochain-match");
-                if (!carte.querySelector(".badge-prochain-match")) {
-                    const badge = document.createElement("span");
-                    badge.className = "badge-prochain-match";
-                    badge.textContent = "🔥 Prochain match";
-                    carte.insertBefore(badge, carte.firstChild);
-                }
-            }
-        });
-    }
+        const outils = document.createElement("div");
+        outils.className = "outils-effectif";
 
-    // 3. Effectif : compteur dynamique par poste + filtre + recherche par nom
-    const sectionEffectif = document.querySelector("#effectif");
-    const blocsPostes = sectionEffectif
-        ? Array.from(sectionEffectif.querySelectorAll(".categorie-poste"))
-        : [];
+        const barreFiltres = document.createElement("div");
+        barreFiltres.className = "filtres-bar";
+        barreFiltres.setAttribute("role", "group");
+        barreFiltres.setAttribute("aria-label", "Filtrer l'effectif par poste");
 
-    if (sectionEffectif && blocsPostes.length > 0) {
-        let posteActif = "";
+        const filtres = [
+            { label: "Tous", valeur: "tous" },
+            { label: "Gardiens", valeur: "gardien" },
+            { label: "Défenseurs", valeur: "défenseur" },
+            { label: "Milieux", valeur: "milieu" },
+            { label: "Attaquants", valeur: "attaquant" }
+        ];
+
+        let filtreActif = "tous";
         let rechercheActive = "";
 
-        const compterJoueurs = (motCle) => {
-            if (!motCle) {
-                return sectionEffectif.querySelectorAll(".carte-joueur").length;
-            }
-            return blocsPostes
-                .filter((bloc) => bloc.textContent.includes(motCle))
-                .reduce((total, bloc) => total + bloc.querySelectorAll(".carte-joueur").length, 0);
+        const appliquerFiltres = () => {
+            const terme = rechercheActive.trim().toLowerCase();
+
+            cartesJoueurs.forEach((carte) => {
+                const poste = (carte.querySelector(".poste-joueur")?.textContent || "").trim().toLowerCase();
+                const nom = (carte.querySelector(".nom-joueur")?.textContent || "").trim().toLowerCase();
+
+                const matchPoste = filtreActif === "tous" || poste.includes(filtreActif);
+                const matchNom = !terme || nom.includes(terme);
+                carte.style.display = matchPoste && matchNom ? "" : "none";
+            });
+
+            categories.forEach((cat) => {
+                const aVisible = Array.from(cat.querySelectorAll(".carte-joueur")).some(
+                    (c) => c.style.display !== "none"
+                );
+                cat.style.display = aVisible ? "" : "none";
+            });
         };
 
-        const outilsEffectif = document.createElement("div");
-        outilsEffectif.className = "outils-effectif";
+        filtres.forEach((f, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `filtre-btn${index === 0 ? " actif" : ""}`;
+            btn.textContent = f.label;
+            btn.dataset.filtre = f.valeur;
 
-        const barrePostes = creerBarreFiltres(
-            [
-                { label: `Tous (${compterJoueurs("")})`, motCle: "" },
-                { label: `Gardiens (${compterJoueurs("Gardien")})`, motCle: "Gardien" },
-                { label: `Défenseurs (${compterJoueurs("Défenseur")})`, motCle: "Défenseur" },
-                { label: `Milieux (${compterJoueurs("Milieu")})`, motCle: "Milieu" },
-                { label: `Attaquants (${compterJoueurs("Attaquant")})`, motCle: "Attaquant" }
-            ],
-            (opt) => {
-                posteActif = opt.motCle;
-                filtrerEffectif();
-            }
-        );
+            btn.addEventListener("click", () => {
+                filtreActif = f.valeur;
+                barreFiltres.querySelectorAll(".filtre-btn").forEach((b) => b.classList.remove("actif"));
+                btn.classList.add("actif");
+                appliquerFiltres();
+            });
+
+            barreFiltres.appendChild(btn);
+        });
 
         const inputRecherche = document.createElement("input");
         inputRecherche.type = "search";
         inputRecherche.className = "recherche-joueur";
-        inputRecherche.placeholder = "🔍 Rechercher un joueur (ex: C7, Djabir, Badrani...)";
+        inputRecherche.placeholder = "Rechercher un joueur (ex. Farahane, Roro, C7)...";
         inputRecherche.setAttribute("aria-label", "Rechercher un joueur dans l'effectif");
 
-        inputRecherche.addEventListener("input", () => {
-            rechercheActive = inputRecherche.value.trim().toLowerCase();
-            filtrerEffectif();
+        inputRecherche.addEventListener("input", (e) => {
+            rechercheActive = e.target.value;
+            appliquerFiltres();
         });
 
-        function filtrerEffectif() {
-            blocsPostes.forEach((bloc) => {
-                const correspondPoste = !posteActif || bloc.textContent.includes(posteActif);
-                if (!correspondPoste) {
-                    bloc.style.display = "none";
-                    return;
-                }
-
-                const cartesJoueurs = Array.from(bloc.querySelectorAll(".carte-joueur"));
-                let visibles = 0;
-
-                cartesJoueurs.forEach((carte) => {
-                    const nom = (carte.querySelector(".nom-joueur")?.textContent || "").toLowerCase();
-                    const matchNom = !rechercheActive || nom.includes(rechercheActive);
-                    carte.style.display = matchNom ? "" : "none";
-                    if (matchNom) visibles++;
-                });
-
-                bloc.style.display = visibles > 0 ? "" : "none";
-            });
-        }
-
-        outilsEffectif.appendChild(barrePostes);
-        outilsEffectif.appendChild(inputRecherche);
-
+        outils.append(barreFiltres, inputRecherche);
         const introEffectif = sectionEffectif.querySelector("p");
         if (introEffectif) {
-            introEffectif.insertAdjacentElement("afterend", outilsEffectif);
+            introEffectif.insertAdjacentElement("afterend", outils);
         }
     }
 
-    // 4. Actualités : filtres + Lightbox pour agrandir les photos
-    const sectionActus = document.querySelector("#actualites");
-    const grilleActus = sectionActus
-        ? sectionActus.querySelector(".actualites-grid")
-        : null;
-    const cartesActus = grilleActus
-        ? Array.from(grilleActus.querySelectorAll(".actu-card"))
-        : [];
+    /* ========== LIGHTBOX PHOTOS ACTUALITÉS ========== */
+    const imagesActu = Array.from(document.querySelectorAll("#actualites .actu-img"));
+    if (imagesActu.length > 0) {
+        const overlay = document.createElement("div");
+        overlay.className = "lightbox-overlay";
+        overlay.setAttribute("role", "dialog");
+        overlay.setAttribute("aria-modal", "true");
+        overlay.setAttribute("aria-label", "Aperçu photo actualité");
 
-    if (sectionActus && grilleActus && cartesActus.length > 0) {
-        const barreActus = creerBarreFiltres(
-            [
-                { label: "Toutes", type: "all" },
-                { label: "Victoires", type: "victoire" },
-                { label: "Matchs nuls", type: "nul" },
-                { label: "Défaites", type: "defaite" },
-                { label: "Coupe", type: "coupe" }
-            ],
-            (opt) => {
-                cartesActus.forEach((carte) => {
-                    const texte = carte.textContent.toUpperCase();
-                    let visible = true;
+        const btnClose = document.createElement("button");
+        btnClose.type = "button";
+        btnClose.className = "lightbox-close";
+        btnClose.setAttribute("aria-label", "Fermer l'aperçu");
+        btnClose.innerHTML = "&times;";
 
-                    if (opt.type === "victoire") {
-                        visible = texte.includes("VICTOIRE");
-                    } else if (opt.type === "nul") {
-                        visible = texte.includes("MATCH NUL");
-                    } else if (opt.type === "defaite") {
-                        visible = carte.classList.contains("actu-defaite") || texte.includes("DÉFAITE") || texte.includes("FIN DE SÉRIE");
-                    } else if (opt.type === "coupe") {
-                        visible = carte.classList.contains("actu-coupe") || texte.includes("COUPE");
-                    }
+        const imgLightbox = document.createElement("img");
+        imgLightbox.className = "lightbox-img";
+        imgLightbox.alt = "";
 
-                    carte.style.display = visible ? "" : "none";
-                });
+        const captionLightbox = document.createElement("p");
+        captionLightbox.className = "lightbox-caption";
+
+        overlay.append(btnClose, imgLightbox, captionLightbox);
+        document.body.appendChild(overlay);
+
+        const fermerLightbox = () => {
+            overlay.classList.remove("ouverte");
+            document.body.style.overflow = "";
+        };
+
+        imagesActu.forEach((img) => {
+            img.style.cursor = "zoom-in";
+            img.addEventListener("click", () => {
+                imgLightbox.src = img.currentSrc || img.src;
+                imgLightbox.alt = img.alt;
+                captionLightbox.textContent = img.alt;
+                overlay.classList.add("ouverte");
+                document.body.style.overflow = "hidden";
+            });
+        });
+
+        btnClose.addEventListener("click", fermerLightbox);
+        overlay.addEventListener("click", (e) => {
+            if (e.target === overlay) fermerLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && overlay.classList.contains("ouverte")) {
+                fermerLightbox();
             }
-        );
-
-        grilleActus.parentNode.insertBefore(barreActus, grilleActus);
-
-        const imagesActus = grilleActus.querySelectorAll(".actu-img");
-        if (imagesActus.length > 0) {
-            const lightbox = document.createElement("div");
-            lightbox.className = "lightbox-overlay";
-            lightbox.innerHTML = `
-                <button type="button" class="lightbox-close" aria-label="Fermer l'image">&times;</button>
-                <img src="" alt="" class="lightbox-img">
-                <p class="lightbox-caption"></p>
-            `;
-            document.body.appendChild(lightbox);
-
-            const lbImg = lightbox.querySelector(".lightbox-img");
-            const lbCaption = lightbox.querySelector(".lightbox-caption");
-            const lbClose = lightbox.querySelector(".lightbox-close");
-
-            const fermerLightbox = () => {
-                lightbox.classList.remove("ouverte");
-            };
-
-            imagesActus.forEach((img) => {
-                img.style.cursor = "zoom-in";
-                img.addEventListener("click", () => {
-                    lbImg.src = img.currentSrc || img.src;
-                    lbImg.alt = img.alt;
-                    lbCaption.textContent = img.alt;
-                    lightbox.classList.add("ouverte");
-                });
-            });
-
-            lbClose.addEventListener("click", fermerLightbox);
-            lightbox.addEventListener("click", (e) => {
-                if (e.target === lightbox) fermerLightbox();
-            });
-            document.addEventListener("keydown", (e) => {
-                if (e.key === "Escape") {
-                    fermerLightbox();
-                    fermerMenuMobile();
-                }
-            });
-        }
+        });
     }
 
-    // 5. Bouton discret "↑ Haut"
+    /* ========== BOUTON RETOUR EN HAUT ========== */
     const btnHaut = document.createElement("button");
     btnHaut.type = "button";
     btnHaut.className = "btn-haut-page";
     btnHaut.textContent = "↑ Haut";
     btnHaut.setAttribute("aria-label", "Retour en haut de la page");
+    document.body.appendChild(btnHaut);
+
+    const toggleBtnHaut = () => {
+        btnHaut.style.display = window.scrollY > 450 ? "block" : "none";
+    };
 
     btnHaut.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    window.addEventListener(
-        "scroll",
-        () => {
-            btnHaut.style.display = window.scrollY > 400 ? "block" : "none";
-        },
-        { passive: true }
-    );
-
-    document.body.appendChild(btnHaut);
+    window.addEventListener("scroll", toggleBtnHaut, { passive: true });
+    toggleBtnHaut();
 });

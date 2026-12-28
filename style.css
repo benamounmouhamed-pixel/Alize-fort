@@ -893,6 +893,10 @@ nav a.active::after {
     padding: 22px;
 }
 
+.actu-victoire {
+    padding: 0;
+}
+
 .actu-defaite {
     border-top-color: #dc3545;
     padding: 0;
@@ -904,8 +908,14 @@ nav a.active::after {
 
 .actu-victoire .actu-content,
 .actu-coupe .actu-content {
-    padding: 0;
+    padding: 22px;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.actu-coupe {
+    padding: 22px;
 }
 
 .actu-defaite .actu-content {
@@ -928,6 +938,7 @@ nav a.active::after {
     letter-spacing: 1px;
 }
 
+.actu-victoire .actu-img-container .actu-date,
 .actu-defaite .actu-img-container .actu-date {
     background: var(--yellow);
     color: var(--black);
